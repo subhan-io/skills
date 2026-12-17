@@ -1,15 +1,15 @@
 ---
 name: ship-issue
-description: Ship one GitHub issue or adhoc task to a finished PR — tiered planning, one fresh Sonnet implementer subagent per chunk, a usage ledger per run.
+description: Ship one GitHub issue or adhoc task to a finished PR — tiered planning, one fresh Sonnet implementer subagent per chunk, Codex review, a usage ledger per run. Use when asked to ship or implement an issue end to end, including `afk` and `eval` runs.
 ---
 
 # Ship one issue
 
-One issue in, one finished PR out. The human merges, except in AFK mode. You
-orchestrate, question, plan, and verify; implementer subagents write most of the
-code, and step 5 says when you write it yourself.
+One issue in, one finished PR out. You orchestrate, question, plan, and verify;
+implementer subagents write most of the code, and step 5 says when you write it
+yourself.
 
-**Cost is turns × context.** That buys four standing rules:
+**Cost is turns × context.** Four standing rules follow from it:
 
 - Let the implementer read the repo; you read only what a decision in front of
   you requires.
@@ -53,20 +53,18 @@ cost: `scripts/usage-report.sh` joins it against the session logs on disk, and
 it cannot attribute a cost it has no event for. Every run makes these writes:
 
 - `scripts/ledger.sh event=run-start issue=<n> repo=<owner/name> tier=<tier> cwd="$PWD"`
-  (plus `mode=eval` in eval mode) — at gate 1. It **prints a run id**; keep it and stamp `run=<id>` on every later
-  ledger event. The issue must be real (an adhoc slug is fine; `0` or empty is
-  rejected). `ledger.sh` records this session's transcript and its model from
-  `cwd`; `usage-report.sh` counts every implementer and planner from that
-  session's subagent transcripts and shows every model the run used in its
-  `cl-models` column.
+  (plus `mode=eval` in eval mode) — at gate 1. It **prints a run id**; keep it and
+  stamp `run=<id>` on every later ledger event. The issue must be real (an adhoc
+  slug is fine; `0` or empty is rejected). `cwd` is how `usage-report.sh` finds
+  this session's transcript, and through it every implementer and planner.
 - Phase events, so cost can be attributed per step:
   `event=phase phase=plan-approved` at gate 2; `phase=planner-done` when a deep-tier
   Plan agent returns (its Opus cost is invisible to the ledger otherwise);
   `phase=verify-failed chunk=<i>` on each failed chunk verify. Always with
   `run=<id> issue=<n>`. `scripts/review.sh` logs each review round's
   `review-requested` and `review-settled` itself, and `scripts/arm.sh` logs each
-experiment's `phase=arm` (steps 4 and 5). `ledger.sh` rejects phase
-  names outside this set — an event it refuses is a step this skill doesn't have.
+  experiment's `phase=arm` (steps 4 and 5). `ledger.sh` rejects phase names
+  outside this set — an event it refuses is a step this skill doesn't have.
 - `scripts/ledger.sh event=run-end run=<id> issue=<n> outcome=<pr-open|merged|stopped|split>
   pr=<n> chunks=<n> reviewRounds=<n> findingsValid=<n> findingsInvalid=<n>
   verifyRetries=<n>` — when you hand over or stop.
@@ -123,11 +121,11 @@ later sub-issue depends on: append it to the parent body.
 it into every implementer prompt under a `Repo notes` heading. It is what earlier runs
 learned about this repository the hard way (step 6 is where a run adds to it).
 
-If the task may change anything a user sees, load the complete `ui-evidence`
-skill now through the harness's skill mechanism. A reference to its name is not
-the contract. If the harness cannot invoke it, read its installed `SKILL.md` in
-full; if neither route is available, stop before the criteria gate. Keep its
-capture routes and completion test live for the rest of the run.
+If the task may change anything a user sees, invoke the `ui-evidence` skill now,
+so its full text is in context: step 5 pastes it into implementer prompts and
+step 6 gates on its evidence report. If the harness cannot invoke it, read its
+installed `SKILL.md` in full; if neither route is available, stop before the
+criteria gate.
 
 ## 2. Confirm criteria and tier — gate
 
@@ -166,11 +164,11 @@ step 6.
 large to review well**; a long plan that does not divide that way runs as one PR.
 Draft sub-issues along the plan's seams — each independently shippable and
 verifiable, criteria carried verbatim plus a "criteria and approach approved in
-the #<n> split" note — and present the split at this gate instead. On approval: create the children, mark
-any the human wants an interactive pass on, rewrite the parent into a tracker (one-
-paragraph goal plus a task list of children, with the build order stated). Then
-ship the first child in this session as its own run; the
-`ship-epic` skill drains the rest. Log the parent's run-end as `outcome=split`.
+the #<n> split" note — and present the split at this gate instead. On approval:
+create the children, mark any the human wants an interactive pass on, rewrite the
+parent into a tracker (one-paragraph goal plus a task list of children, with the
+build order stated). Then ship the first child in this session as its own run;
+the `ship-epic` skill drains the rest. Log the parent's run-end as `outcome=split`.
 
 Deep tier: who writes the plan is an experiment. Before planning, run
 `scripts/arm.sh --run <id> --issue <n> --experiment plan`; a human's explicit
@@ -184,9 +182,9 @@ choice wins, passed as `--arm`.
   plan you present is then the plan you carry out, with no handoff between them.
 
 Present the plan (`plan-explainer` when it earns it, inline otherwise) and wait
-for explicit approval. Approval of the plan is
-not approval of scope changes discovered later — those come back to the human. On
-approval, log `event=phase phase=plan-approved`.
+for explicit approval. Approval of the plan is not approval of scope changes
+discovered later — those come back to the human. On approval, log
+`event=phase phase=plan-approved`.
 
 ## 5. Implement — one fresh implementer per chunk
 
@@ -210,10 +208,10 @@ implementer's handoff, and the path this one writes its handoff to
 (`chunk-<i>.handoff.md`). Always append `anti-slop.md` then `handoff.md` (both in
 this skill's directory) with `cat >>`, not by retyping them; `handoff.md` fixes the
 shape of the final message you act on.
-For a chunk touching anything a user sees, paste the complete loaded
-`ui-evidence` content into the prompt under a `UI evidence contract` heading and
-make published screenshots part of the deliverable. Do not launch a UI chunk
-whose prompt merely names or links the skill. Also tell the implementer to
+For a chunk touching anything a user sees, paste the complete `ui-evidence`
+text into the prompt under a `UI evidence contract` heading and make published
+screenshots part of the deliverable; an implementer given only the skill's name
+does not load it. Also tell the implementer to
 upload its shots without opening them, except one or two at the end to confirm
 the capture worked: every image an agent opens is replayed on each later turn,
 so an implementer that opens every shot ends its chunk near a full context.
@@ -264,8 +262,8 @@ before anything else runs:
 Run the repo's full test suite and every check the touched apps' CI runs —
 read the workflow files, do not assume lint, typecheck and test cover them. A
 check that CI runs and this pass skips fails only after the PR opens, where a fix
-costs a CI round and often a review round. Fix small failures yourself; send larger ones to fresh fix
-implementers, until green.
+costs a CI round and often a review round. Fix small failures yourself; send
+larger ones to fresh fix implementers, until green.
 
 Commit what the chunk commits do not already hold, then record
 `git rev-parse HEAD`; UI evidence must render that commit. A temporary
@@ -290,8 +288,8 @@ know goes into `<repo>/.claude/ship-issue/repo-notes.md`, folded into the sectio
 it belongs to — the file is a reference, not a log: merge, and delete an entry this
 run proved stale. Create the file with the first fact. Concurrent runs under
 `ship-epic` edit it too: on a conflict in it, keep both sides' entries and
-merge duplicates. Commit that change on the
-branch by itself and name it in the PR body; a gotcha that surfaces later in a
+merge duplicates. Commit that change on the branch by itself and name it in the
+PR body; a gotcha that surfaces later in a
 review-fix implementer rides that round's commit.
 
 After the evidence gate, write the PR body — `Closes #<n>`, then the confirmed
@@ -347,7 +345,8 @@ round and the finding's severity (`[critical]`, `[high]`, `[medium]`, `[low]`):
 Fix a finding yourself only when its fix is an edit to the lines the finding
 quotes and needs no further reading; the rest go to one **fresh** review-fix
 implementer for the round — never a `SendMessage` to a chunk's agent. Push, and
-have a capture implementer refresh any shots the fixes changed. After each round, post one PR comment headed
+have a capture implementer refresh any shots the fixes changed. After each round,
+post one PR comment headed
 `Review round N (<reviewer>)`: every finding with its disposition — fixed
 (commit), invalid (the evidence), or "deferred: <severity>" for a valid one below
 the round's bar. Deferred findings go in the handover report.
@@ -366,7 +365,8 @@ test status, review outcomes, and anything open. Log `run-end`, then run
 implementers that failed or returned no handoff, verify failures, review rounds,
 findings, and `orch%`, this session's share of the run's cache reads. Above
 about 50% on a standard or deep run, the orchestrator did work that belonged to
-an implementer: say which step. A number that recurs across runs is a defect in a prompt or a script, not bad luck —
-name it when you see it, with the ledger row that shows it. Under `ship-epic`, the
+an implementer: say which step. A number that recurs across runs is a defect in
+a prompt or a script, not bad luck — name it when you see it, with the ledger row
+that shows it. Under `ship-epic`, the
 same report is the issue comment described in `afk.md`, posted last. Outside AFK
-mode, never merge: the human does.
+mode the human merges; leave the PR open for them.

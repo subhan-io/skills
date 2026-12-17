@@ -103,6 +103,5 @@ as behavioral evidence, but cannot occupy `published:` or justify skipping a rou
 
 ## Embedding
 
-Images in a PR body or comment as `![alt](url)`; video as
-`<video src="url" controls width="640">` on its own line. Later pushes that change
-the UI (review fixes included) refresh the body's shots.
+Embed the URLs as `pr-media-upload` describes. Later pushes that change the UI
+(review fixes included) refresh the body's shots.

@@ -1,8 +1,7 @@
 # AFK mode
 
-Read this file when the invocation says `afk`. The run is unattended: both gates
-self-resolve and the run merges its own PR. Everything in `SKILL.md` applies
-except what this file changes.
+The run is unattended: both gates self-resolve and the run merges its own PR.
+Everything in `SKILL.md` applies except what this file changes.
 
 - **Eligibility.** Any tier, when you can state the criteria confidently from
   the issue body and comments. When you cannot, the issue is not AFK-eligible:

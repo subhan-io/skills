@@ -30,8 +30,7 @@ Put the proposals to the human as one list grouped by action:
 - **Re-parent**: PARENT-CLOSED children whose work is still wanted. Move them to
   an open parent or make them top-level.
 - **Stale assumption**: an issue written against a model that has since changed.
-  Rewrite it, or close it with the reason, as was done for the iOS issues written
-  for a single owner.
+  Rewrite it, or close it with the reason.
 
 A research issue is never closed because build work in the same area shipped;
 only its recorded decision closes it. Done when the human has answered each item.

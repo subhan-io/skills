@@ -1,6 +1,6 @@
 # Code quality bar
 
-Append this file to every implementation prompt. The diff is held to it at review.
+Your diff is held to this bar at review.
 
 - Every added line serves this chunk's criteria. Build the abstraction when the
   second caller exists, not before; ship configuration and flags only when the

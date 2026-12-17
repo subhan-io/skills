@@ -156,10 +156,3 @@ Example, #622: AutoShot replaces scdet. Five Decisions lines (detector, fallback
 hosting, storage, rollout), the evidence in two numbers with report links, and
 ten children with their order and blockers. Research children (#623, #634,
 #635) are separate issues, so the build closing never closes them.
-
-## Content Atlas roadmap
-
-The next Content Atlas roadmap items (taxonomy labelling, carousel data, the
-ranking rework, label-effect statistics, the Source page, launch) are each an
-epic or a feature. Research inside one, such as whether label effects are
-significant at the corpus's size, is a research child with its own decision.

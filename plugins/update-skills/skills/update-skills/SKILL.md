@@ -3,8 +3,7 @@ name: update-skills
 description: >-
   Update every subhan-skills plugin to the latest version in Claude Code,
   Codex, and Antigravity, via each CLI's native plugin commands. Use when asked
-  to update skills, refresh the subhan-skills marketplace, or pull the newest
-  plugin versions.
+  to update or refresh the subhan-skills plugins.
 ---
 
 # Update skills

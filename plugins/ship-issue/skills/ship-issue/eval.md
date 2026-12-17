@@ -1,7 +1,6 @@
 # Eval mode
 
-Read this file when the invocation says `eval`. An eval run replays a task so
-that two versions of this skill, or two arms of an experiment, can be compared
+An eval run replays a task so that two versions of this skill, or two arms of an experiment, can be compared
 on the same work. It runs as AFK (read `afk.md` too) with these changes, so that
 it publishes nothing:
 

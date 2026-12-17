@@ -25,7 +25,7 @@ this skill's directory) encodes all of that:
 ```
 scripts/codex-wait.sh status   <pr> [--quiet]   # snapshot: not-requested | awaiting | arriving | settled
 scripts/codex-wait.sh request  <pr> [--force]   # post the trigger (exit 5 = already requested for this head — fine)
-scripts/codex-wait.sh watch    <pr>             # block until settled — ALWAYS run backgrounded
+scripts/codex-wait.sh watch    <pr>             # block until settled — run it in the background
 scripts/codex-wait.sh findings <pr> [--all]     # head commit's findings, with staleness and resolution counts
 ```
 
@@ -33,7 +33,7 @@ One round is: `request`, then `watch` as a background command (it blocks up to 1
 minutes; end your turn and let its completion re-invoke you — in a harness without
 background commands, poll `status` every few minutes instead), then `findings`.
 
-## Rules the script enforces — do not second-guess them
+## Reading a round
 
 - **Read only a `settled` review.** Codex posts inline comments in bursts *after*
   the review body; reading an `arriving` review gives a truncated finding set and
