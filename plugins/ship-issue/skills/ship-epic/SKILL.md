@@ -102,9 +102,9 @@ Before the pick's run starts, prepare its branch and its database.
 
 **Branch.** The pick works in a worktree from the tip of `origin/epic/<n>`, on a
 new branch. Attended, create it yourself. AFK, the launch creates it (below). The
-pick's PR opens with `--base epic/<n>`; name that base to `ship-issue` — in the
+pick's PR opens against `epic/<n>`; name that base to `ship-issue` — in the
 invocation for an attended run, in the launch message for an AFK one — and it
-passes it to `gh pr create`.
+passes it to `scripts/pr-open.sh --base`.
 
 **Database.** Skip this when the sub-issue does not touch the schema or need
 real data. Otherwise give it its own database, built from its worktree:
@@ -117,9 +117,9 @@ Attended, run it yourself. AFK, the worktree does not exist until T3 prepares
 it, so the launch message gives the run this command with `--repo "$PWD"` and the
 script's absolute path, and the run executes it. It creates the database if it
 is absent, applies the schema, seeds it, and prints the path of a 0600 file
-holding the connection string. Pass that path into the run's implementer prompts —
-`DATABASE_URL="$(cat <url_file>)"` — and never the URL itself, which would put a password in the transcript and in issue
-comments. Re-run the script before each chunk; it picks up the migrations the
+holding the connection string. Pass that path into the run's implementer
+prompts — `DATABASE_URL="$(cat <url_file>)"` — and never the URL itself, which
+would put a password in the transcript and in issue comments. Re-run the script before each chunk; it picks up the migrations the
 chunk added. When the schema fails to apply to an existing database, the script
 rebuilds it once by itself, so a failure it reports is a real migration error:
 route it to an implementer, and never repair the database by hand.
@@ -157,9 +157,7 @@ are context for the criteria draft, not a substitute for the human's
 confirmation. The human merges the sub-issue's PR into `epic/<n>`; the next tick
 continues from there.
 
-AFK (the invocation says `afk`): read `afk.md` in this skill's directory. Each
-pick runs as its own top-level T3 thread in `ship-issue` AFK mode, merges its
-own PR into `epic/<n>`, and reports back to this thread.
+AFK: launch each pick as `afk.md` describes.
 
 ## 4. Keep the integration branch current
 
@@ -202,9 +200,8 @@ run, in a fresh fix implementer before its merge, not to the tick.
 
 Attended: after handover, loop to step 2 while the session's context stays light;
 end the tick when it grows heavy, since every later turn pays for it. Each
-sub-issue's PR waits
-for the human's merge into `epic/<n>`; the next tick continues from what has
-landed.
+sub-issue's PR waits for the human's merge into `epic/<n>`; the next tick
+continues from what has landed.
 
 AFK: keep picking and merging until the stop conditions in `afk.md` hold.
 
@@ -217,11 +214,11 @@ gh pr create --base <base> --head epic/<n> --draft --title "<epic title> (#<n>)"
 gh pr ready <pr>
 ```
 
-Link it to this thread with `link_pull_request`, so the sidebar shows its state.
+When the `t3-code` MCP server exposes `link_pull_request`, link it to this
+thread, so the sidebar shows its state.
 Its body holds the epic link and the list of sub-issue PRs merged into the
 branch, each linked; refresh that list when a sub-issue PR has merged since the
-last refresh. The human merges it — the
-skill never does. A `hitl` checkpoint leaves it a draft: the human reads the
+last refresh. The human merges it; this skill leaves it open for them. A `hitl` checkpoint leaves it a draft: the human reads the
 draft's diff so far, the merged sub-issue PRs, and the status block, then
 re-invokes the run; a partial feature never becomes a ready PR.
 

@@ -1,7 +1,6 @@
 # ship-epic AFK mode
 
-Read this file when the invocation says `afk`. Everything in `SKILL.md` applies;
-this file adds what an unattended drain needs.
+Everything in `SKILL.md` applies; this file adds what an unattended drain needs.
 
 ## Survey (step 1)
 
@@ -17,8 +16,8 @@ cross the barrier.
 
 ## Ship (step 3)
 
-Launch each pick as its own top-level **T3 thread** through the `t3-code` MCP server — a sidebar thread with a full live
-transcript, bound to its own worktree. The launched run merges its own PR into
+Launch each pick as its own top-level **T3 thread** through the `t3-code` MCP
+server — a sidebar thread with a full live transcript, bound to its own worktree. The launched run merges its own PR into
 `epic/<n>`; the base branch stays the human's. In Claude Code the server's tools
 can be deferred: load each `t3-code` tool this step names before its first call.
 
@@ -52,8 +51,7 @@ can be deferred: load each `t3-code` tool this step names before its first call.
 
   The launched thread is the run's orchestrator and runs on Sonnet; Fable only
   when the human asked for it, and the plugin's hook denies a Fable launch
-  otherwise. Name the model in chat as you launch,
-  and keep the returned threadId beside the issue number for the rest of the
+  otherwise. Name the model in chat as you launch, and keep the returned threadId beside the issue number for the rest of the
   run. The launch has no retry key: after an error or a lost response, look for
   the thread with `t3_thread_list` before launching again.
 - **Wait by ending the turn.** A run's report arrives in this thread as a queued
@@ -91,14 +89,13 @@ can be deferred: load each `t3-code` tool this step names before its first call.
   was the run's last action, so its turn ends within moments), then
   `t3_thread_organize` with `action: "settle"`; when T3 already settled it, there
   is nothing more to do. When the wait returns `timedOut: true`, leave the thread
-  unsettled and say so. A run that stopped
-  short — `outcome=stopped` or `pr-open`, not-AFK-eligible, a failed gate —
+  unsettled and say so. A run that stopped short — `outcome=stopped` or `pr-open`, not-AFK-eligible, a failed gate —
   keeps its thread unsettled: the marker is the sidebar's record that it needs
   a human, and its transcript is where they read why.
 - Independent picks may run concurrently, **three in flight by default**
   (`afk 4` in the invocation changes it); a run is in flight from launch until
   its report arrives. A dependent pick waits until its blocker has merged
-  into `epic/<n>` before branching. Never launch past the AFK run's `hitl` horizon.
+  into `epic/<n>` before branching.
 - A run that reports not-AFK-eligible (criteria unclear from the issue, an
   unanswerable question) parks its sub-issue for an attended tick — never retry
   it AFK.

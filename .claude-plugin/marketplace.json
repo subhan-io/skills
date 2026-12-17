@@ -60,7 +60,7 @@
       "source": "./",
       "skills": ["./plugins/update-skills/skills/update-skills"],
       "strict": false,
-      "description": "Update every subhan-skills plugin to the latest marketplace version in both Claude Code and Codex, via each CLI's native plugin commands.",
+      "description": "Update every subhan-skills plugin to the latest marketplace version in Claude Code, Codex and Antigravity, via each CLI's native plugin commands.",
       "author": { "name": "Subhan Mahmood" },
       "keywords": ["plugins", "marketplace", "update", "claude", "codex"]
     },

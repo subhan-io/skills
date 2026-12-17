@@ -81,8 +81,6 @@ codex plugin marketplace add "$PWD"
 
 ## Install in Claude Code
 
-The existing Claude marketplace remains supported:
-
 ```text
 /plugin marketplace add subhan-io/skills
 /plugin install ship-issue@subhan-skills
@@ -123,7 +121,7 @@ pr-media-upload plugins for their corresponding branches.
 ### ship-issue
 
 Confirms acceptance criteria and a planning tier, plans inline
-(dispatching an Opus planner only for deep work), proposes an issue split when the parts ship
+(for deep work, the `plan` experiment may hand planning to an Opus planner), proposes an issue split when the parts ship
 independently, implements each chunk in a fresh Sonnet implementer subagent, and runs up to two
 Codex adversarial review rounds (round 1 fixes critical–medium, round 2 fixes critical–high, no third)
 through `scripts/review.sh`, which falls back to Claude Code's `/code-review` when Codex is out
