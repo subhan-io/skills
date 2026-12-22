@@ -51,7 +51,7 @@ Read each artboard with `get_jsx` and give it one verdict per change:
 
 An element that renders only in some conditions (a collaborator, a deleted-post note) is patched only onto an artboard already showing that condition. If no artboard shows it, record an open item.
 
-Next, look for redesigns in progress: search the map's page with `find_nodes` for the copy the diff changed, and read each match's artboard with `get_node_info`. A match whose name contains `(not built)` means an open item for that copy, which you leave as it is. Ignore matches named `(archived)` or `#<issue> before/after`. A change with no copy has nothing to search for, so say in the report that this check did not run.
+Next, look for redesigns in progress: search the map's page with `find_nodes` for the copy the diff changed, and read the name of each match's artboard from its `location`. A match whose artboard name contains `(not built)` means an open item for that copy, which you leave as it is. Ignore matches on artboards named `(archived)` or `#<issue> before/after`. A change with no copy has nothing to search for, so say in the report that this check did not run.
 
 These become open items instead of patches:
 
@@ -64,9 +64,9 @@ Done when: every visible change has a verdict on every artboard it reaches, or a
 
 ## 4. Patch
 
-Apply each stale verdict with the smallest operation that expresses it: `set_text_content` for copy, `update_styles` for appearance, `move_nodes` for order, and `write_html` with `<x-paper-clone>` for an added element. Use the file's tokens where it has them, and match neighbouring layers for layer names and sample values. A new element gets invented sample data in the style of the artboard, including when the live app has a real value to hand.
+Apply each stale verdict with the smallest operation that expresses it: `set_text_content` for copy, `update_styles` for appearance, `move_nodes` for order, and `duplicate_nodes` on a similar layer, or `write_jsx` when none exists, for an added element. Use the file's tokens where it has them, and match neighbouring layers for layer names and sample values. A new element gets invented sample data in the style of the artboard, including when the live app has a real value to hand.
 
-Moving a text node into a new row can leave it with `flex: 1`, which pushes its sibling to the far edge, and `update_styles` does not clear that. To add a sibling beside existing text, replace the text with `write_html` in `replace` mode, copying its font styles. Call `finish_working_on_nodes` when finished.
+Moving a text node into a new row can leave it with `flex: 1`, which pushes its sibling to the far edge, and `update_styles` does not clear that. To add a sibling beside existing text, replace the text with `write_jsx` in `replace` mode, copying its font styles. Call `finish_working_on_nodes` when finished.
 
 Done when: every stale verdict is patched, and a `get_jsx` of each edited artboard shows the new state.
 

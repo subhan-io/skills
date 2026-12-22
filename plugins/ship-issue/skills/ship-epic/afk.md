@@ -33,6 +33,7 @@ can be deferred: load each `t3-code` tool this step names before its first call.
 
   ```json
   {"title": "ship-issue #<n>",
+   "clientRequestId": "ship-epic-<epic>-<n>-<k>",
    "modelSelection": {"instanceId": "<claude instance>", "model": "<sonnet id>"},
    "workspaceStrategy": {"type": "worktree", "baseRef": "epic/<epic>",
                          "branch": "<branch>", "startFromOrigin": true},
@@ -52,8 +53,9 @@ can be deferred: load each `t3-code` tool this step names before its first call.
   The launched thread is the run's orchestrator and runs on Sonnet; Fable only
   when the human asked for it, and the plugin's hook denies a Fable launch
   otherwise. Name the model in chat as you launch, and keep the returned threadId beside the issue number for the rest of the
-  run. The launch has no retry key: after an error or a lost response, look for
-  the thread with `t3_thread_list` before launching again.
+  run. `<k>` counts this issue's launches, from 1. After an error or a lost
+  response, launch again with the same `clientRequestId`, so the retry does not
+  start a second run.
 - **Wait by ending the turn.** A run's report arrives in this thread as a queued
   message and starts the next turn, so after launching, end the turn. Each report
   turn re-runs the survey and picks again. A pick is review-ready only when its
