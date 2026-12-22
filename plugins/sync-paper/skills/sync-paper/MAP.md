@@ -14,7 +14,7 @@ Write `<repo>/.claude/sync-paper/maps/<app>.json`, named after the app's directo
 ## Steps
 
 1. **Find the Paper file.** Run `list_resources` and read each candidate's pages with `get_basic_info`. One file can hold several apps on separate pages, so match on what the artboards show, not only the file name. If no file clearly matches, stop and ask.
-2. **List the artboards.** `get_basic_info` and `get_children` stop at 100. To reach the rest, use `find_nodes` for copy from the app's routes, and `get_node_info` on a match for its `artboardId`.
+2. **List the artboards.** `get_basic_info` stops at 100 and `get_children` at 500. To reach the rest, use `find_nodes` for copy from the app's routes: each match carries its `artboardId`.
 3. **Find the UI code.** Read the app's layout: some apps keep it under `src/`. Set `uiPaths` to its route and component directories, and leave out API routes.
 4. **Map each screen.** Pair each route with the artboards that show it, desktop and mobile, and with the code paths that render it. A map entry is a claim that the artboard shows what is shipped, so check the route exists on the remote default branch first. Leave out `(not built)`, `(archived)` and before/after artboards, explorations, and artboards for routes that no longer exist.
 5. **Decide on tokens.** Add `tokens` only if Paper's file has tokens and this app owns them. Tokens apply to the whole Paper file, so when a file holds several apps, give the entry to one app at most. Read the CSS to write `rename`: apps define tokens differently, and an app's `@theme` block may be unused.
